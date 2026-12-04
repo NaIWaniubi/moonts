@@ -1,0 +1,108 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "MoonBitNine/moonts/src/core"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/hashmap",
+}
+
+// Values
+
+// Errors
+pub(all) suberror CoreError {
+  EmptyMetric
+  InvalidLabel(String)
+  DuplicateLabel(String)
+  OutOfOrder(Int64, Int64)
+  NonFiniteValue
+  InvalidConfig(String)
+} derive(Eq, @debug.Debug)
+pub fn CoreError::equal(Self, Self) -> Bool
+pub fn CoreError::not_equal(Self, Self) -> Bool
+pub fn CoreError::output(Self, &Logger) -> Unit
+pub fn CoreError::to_repr(Self) -> @debug.Repr
+pub fn CoreError::to_string(Self) -> String
+pub impl Show for CoreError
+
+// Types and methods
+pub(all) struct Chunk {
+  start_ms : Int64
+  samples : Array[Sample]
+} derive(Eq, @debug.Debug)
+pub fn Chunk::equal(Self, Self) -> Bool
+pub fn Chunk::not_equal(Self, Self) -> Bool
+pub fn Chunk::to_repr(Self) -> @debug.Repr
+
+pub(all) struct Database {
+  config : DatabaseConfig
+  mut series : @hashmap.HashMap[String, Series]
+  mut last_timestamp_ms : @hashmap.HashMap[String, Int64]
+}
+pub fn Database::all_series(Self) -> Array[Series]
+pub fn Database::append(Self, String, Labels, Int64, Double) -> Unit raise CoreError
+pub fn Database::apply_retention(Self, Int64) -> Int32
+pub fn Database::default() -> Self
+pub fn Database::downsample(Self, String, Int64) -> Int32
+pub fn Database::new(DatabaseConfig) -> Self raise CoreError
+pub fn Database::query_range(Self, String, Array[(String, String)], Int64, Int64, Int64) -> Array[Series]
+pub fn Database::select(Self, String, Array[(String, String)], Int64, Int64) -> Array[Series]
+pub fn Database::stats(Self) -> DbStats
+
+pub(all) struct DatabaseConfig {
+  chunk_span_ms : Int64
+  max_samples_per_chunk : Int32
+  retention_ms : Int64
+} derive(Eq, @debug.Debug)
+pub fn DatabaseConfig::equal(Self, Self) -> Bool
+pub fn DatabaseConfig::not_equal(Self, Self) -> Bool
+pub fn DatabaseConfig::to_repr(Self) -> @debug.Repr
+
+pub(all) struct DbStats {
+  series_count : Int32
+  chunk_count : Int32
+  sample_count : Int32
+} derive(Eq, @debug.Debug)
+pub fn DbStats::equal(Self, Self) -> Bool
+pub fn DbStats::not_equal(Self, Self) -> Bool
+pub fn DbStats::to_repr(Self) -> @debug.Repr
+
+pub(all) struct Labels {
+  names : Array[String]
+  values : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn Labels::equal(Self, Self) -> Bool
+pub fn Labels::get(Self, String) -> String?
+pub fn Labels::new(Array[(String, String)]) -> Self raise CoreError
+pub fn Labels::not_equal(Self, Self) -> Bool
+pub fn Labels::to_canonical(Self) -> String
+pub fn Labels::to_repr(Self) -> @debug.Repr
+
+pub(all) struct Sample {
+  timestamp_ms : Int64
+  value : Double
+} derive(Eq, @debug.Debug)
+pub fn Sample::equal(Self, Self) -> Bool
+pub fn Sample::not_equal(Self, Self) -> Bool
+pub fn Sample::to_repr(Self) -> @debug.Repr
+
+pub(all) struct Series {
+  key : SeriesKey
+  chunks : Array[Chunk]
+} derive(Eq, @debug.Debug)
+pub fn Series::equal(Self, Self) -> Bool
+pub fn Series::not_equal(Self, Self) -> Bool
+pub fn Series::to_repr(Self) -> @debug.Repr
+
+pub(all) struct SeriesKey {
+  metric : String
+  labels : Labels
+} derive(Eq, @debug.Debug)
+pub fn SeriesKey::equal(Self, Self) -> Bool
+pub fn SeriesKey::id(Self) -> String
+pub fn SeriesKey::new(String, Labels) -> Self raise CoreError
+pub fn SeriesKey::not_equal(Self, Self) -> Bool
+pub fn SeriesKey::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

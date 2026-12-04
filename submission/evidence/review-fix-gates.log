@@ -1,0 +1,380 @@
+commit=6a18bed22074a97add26658874ceffa272921964
+Registry index updated successfully
+Symbols updated successfully
+Finished. moon: ran 8 tasks, now up to date
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\codec\codec.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\codec\codec.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\web\web.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\web\web.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\codec\codec.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\codec\codec.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\web\web.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\web\web.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.exp
+Total tests: 35, passed: 35, failed: 0.
+main.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exp
+Finished. moon: ran 5 tasks, now up to date
+Artifacts:
+  MoonBitNine/moonts/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exe
+Finished. moon: ran 4 tasks, now up to date
+Artifacts:
+  MoonBitNine/moonts/src/web  wasm  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\wasm\release\build\src\web\web.wasm
+staged web/main.wasm (150192 bytes)
+moonts wasm smoke: 32 samples, 1 series
+✔ test\web_node_check.mjs (183.5861ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.6198
+moonts cli contract: insert/query/promql/recover/checkpoint passed
+E:\Anaconda3\python.exe: can't open file 'E:\\myzcode\\.zcode\\workspace\\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\\moonbit-nine\\moonts\\scripts\\crosscheck.py': [Errno 2] No such file or directory
+{
+  "promtool": "not run",
+  "cases": [
+    {
+      "expr": "rate(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          10.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          10.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          10.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          10.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "sum by (job) (rate(cpu[5s]))",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "topk(1, cpu)",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          100.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "avg_over_time(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          80.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          80.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          80.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          80.0
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}
+
+== follow-up directory fsync fix ==
+commit=3f9e66f8fa751cdab113d85b87356228a53b6b58
+native_stub.c
+main.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exp
+Finished. moon: ran 6 tasks, now up to date
+Artifacts:
+  MoonBitNine/moonts/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exe
+Finished. moon: no work to do
+Artifacts:
+  MoonBitNine/moonts/src/web  wasm  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\wasm\release\build\src\web\web.wasm
+staged web/main.wasm (150192 bytes)
+moonts wasm smoke: 32 samples, 1 series
+✔ test\web_node_check.mjs (137.2341ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.2135
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exe insert --db C:\Users\chen\AppData\Local\Temp\moonts-cli-tN5CFZ cpu 0 1.5 host=a
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at run (file:///E:/myzcode/.zcode/workspace/draft-08a6eb77-4836-419f-8ccc-0091e02883d5/moonbit-nine/moonts/test/cli_contract.mjs:12:10)
+    at file:///E:/myzcode/.zcode/workspace/draft-08a6eb77-4836-419f-8ccc-0091e02883d5/moonbit-nine/moonts/test/cli_contract.mjs:45:3 {
+  status: 2,
+  signal: null,
+  output: [ null, '{\r\n  "error": "cannot sync WAL directory"\r\n}\r\n', '' ],
+  pid: 32196,
+  stdout: '{\r\n  "error": "cannot sync WAL directory"\r\n}\r\n',
+  stderr: ''
+}
+
+Node.js v24.22.1
+
+== follow-up directory fsync fix ==
+commit=3f9e66f8fa751cdab113d85b87356228a53b6b58
+Finished. moon: no work to do
+native_stub.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.exp
+[MoonBitNine/moonts] test src/native/native_test.mbt:1 ("directory sync accepts an existing directory") failed: src/native/native_test.mbt:2:3-2:44@MoonBitNine/moonts FAILED: `1 != 0`
+diff:
+-1 +0
+Total tests: 37, passed: 36, failed: 1.
+
+== follow-up directory fsync fix ==
+commit=3f9e66f8fa751cdab113d85b87356228a53b6b58
+Finished. moon: no work to do
+native_stub.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\src\native\native.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.exp
+Total tests: 37, passed: 37, failed: 0.
+native_stub.c
+main.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exp
+Finished. moon: ran 3 tasks, now up to date
+Artifacts:
+  MoonBitNine/moonts/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exe
+Finished. moon: no work to do
+Artifacts:
+  MoonBitNine/moonts/src/web  wasm  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\wasm\release\build\src\web\web.wasm
+staged web/main.wasm (150192 bytes)
+moonts wasm smoke: 32 samples, 1 series
+✔ test\web_node_check.mjs (136.4374ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.833
+moonts cli contract: insert/query/promql/recover/checkpoint passed
+{
+  "promtool": "not run",
+  "cases": [
+    {
+      "expr": "rate(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          10.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          10.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          10.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          10.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "sum by (job) (rate(cpu[5s]))",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "topk(1, cpu)",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          100.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "avg_over_time(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          80.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          80.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          80.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          80.0
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}
+
+== follow-up recover WAL directory sync ==
+commit=7ee6741863e369c09910326bc68a52b6e68f4968
+Finished. moon: ran 2 tasks, now up to date
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.exp
+Total tests: 37, passed: 37, failed: 0.
+main.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exp
+Finished. moon: ran 3 tasks, now up to date
+Artifacts:
+  MoonBitNine/moonts/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moonts\_build\native\release\build\cmd\main\main.exe
+moonts cli contract: insert/query/promql/recover/checkpoint passed

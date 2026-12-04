@@ -1,0 +1,102 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+env:
+  MOONBIT_INSTALL_VERSION: "0.1.20261023"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit (unix)
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOONBIT_INSTALL_VERSION"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Install MoonBit (windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
+          echo "$HOME\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Verify toolchain
+        run: moon version
+
+      - name: Resolve dependencies
+        run: moon update
+
+      - name: Check
+        run: moon check --deny-warn
+
+      - name: Test
+        run: moon test -j 1
+
+      - name: Build native CLI
+        run: moon build --target native --release cmd/main
+
+      - name: Build and stage WASM
+        run: bash web/build.sh
+
+      - name: WASM smoke
+        run: node test/web_node_check.mjs
+
+      - name: CLI contract
+        run: node test/cli_contract.mjs
+
+      - name: Damaged WAL write rejection
+        run: node --test test/wal_corruption.mjs
+
+      - name: Crash recovery (unix)
+        if: runner.os == 'Linux'
+        run: bash test/crash_recovery.sh
+
+      - name: Crash recovery (windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./test/crash_recovery.ps1
+
+      - name: Benchmark
+        run: bash bench/run.sh 1000000
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moonts-${{ runner.os }}
+          path: |
+            _build/native/release/build/cmd/main/main.exe
+            _build/wasm/release/build/src/web/web.wasm
+            web/main.wasm
+            bench/latest.json
+            submission/evidence/*.json
+
+  promql-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOONBIT_INSTALL_VERSION"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve and build
+        run: |
+          moon update
+          moon check --deny-warn
+          moon test -j 1
+          moon build --target native --release cmd/main
+      - name: Install promtool 3.5.0
+        run: |
+          curl -fsSL -o /tmp/prometheus.zip https://github.com/prometheus/prometheus/releases/download/v3.5.0/prometheus-3.5.0.linux-amd64.tar.gz
+          tar -xzf /tmp/prometheus.zip -C /tmp
+          /tmp/prometheus-3.5.0.linux-amd64/promtool --version
+      - name: PromQL reference cross-check
+        run: python3 -I scripts/promql_crosscheck.py --promtool /tmp/prometheus-3.5.0.linux-amd64/promtool

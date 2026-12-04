@@ -1,0 +1,16 @@
+✔ old bare demo protocol remains compatible (6.7176ms)
+✔ old versioned demo and stats protocols remain compatible (2.2335ms)
+✔ v2 write returns real chunk, compression, and WAL frame metrics (16.5182ms)
+✔ v2 PromQL query executes in WASM and reports p95 (23.0683ms)
+✔ v2 torn WAL fault is visible before recovery (23.2565ms)
+✔ v2 restart recovers the valid prefix and reports stopped_reason (22.5265ms)
+✔ v2 CRC corruption rejects the damaged frame and checkpoints the prefix (20.7269ms)
+✔ v2 clean recovery preserves every sample and has no stop reason (9.301ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 298.5963

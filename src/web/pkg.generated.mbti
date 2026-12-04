@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "MoonBitNine/moonts/src/web"
+
+import {
+  "MoonBitNine/moonts/src/core",
+}
+
+// Values
+pub fn run(Array[String]) -> Json raise ProtocolError
+
+pub fn series_json(@core.Series) -> Json
+
+// Errors
+type ProtocolError
+pub fn ProtocolError::output(Self, &Logger) -> Unit
+pub fn ProtocolError::to_string(Self) -> String
+pub impl Show for ProtocolError
+
+// Types and methods
+
+// Type aliases
+
+// Traits

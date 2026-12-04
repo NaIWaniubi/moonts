@@ -1,0 +1,6 @@
+_build/
+.mooncakes/
+*.exe
+*.wasm
+!web/main.wasm
+.DS_Store

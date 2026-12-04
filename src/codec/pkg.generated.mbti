@@ -1,0 +1,125 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "MoonBitNine/moonts/src/codec"
+
+import {
+  "MoonBitNine/moonts/src/core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn chunk_compression_ratio(Array[@core.Sample]) -> Double
+
+pub fn crc32(Bytes) -> UInt32
+
+pub fn decode_chunk(Bytes) -> @core.Chunk raise CodecError
+
+pub fn decode_database(Bytes) -> @core.Database raise CodecError
+
+pub fn decode_database_with_checkpoint(Bytes) -> DatabaseSnapshot raise CodecError
+
+pub fn decode_wal_entry(Bytes) -> WalEntry raise CodecError
+
+pub fn encode_chunk(@core.Chunk) -> Bytes raise CodecError
+
+pub fn encode_database(@core.Database) -> Bytes raise CodecError
+
+pub fn encode_database_with_checkpoint(@core.Database, WalCheckpoint?) -> Bytes raise CodecError
+
+pub fn encode_wal_entry(WalEntry) -> Bytes
+
+pub fn encode_wal_frame(WalEntry) -> Bytes
+
+pub fn recover_wal(Bytes) -> WalRecovery
+
+pub fn recover_wal_from_checkpoint(Bytes, WalCheckpoint?) -> WalRecovery
+
+pub fn wal_checkpoint(Bytes, UInt64) -> WalCheckpoint raise CodecError
+
+pub fn write_f64_le(Array[Byte], Double) -> Unit
+
+pub fn write_i64_le(Array[Byte], Int64) -> Unit
+
+pub fn write_string(Array[Byte], String) -> Unit
+
+pub fn write_u32_le(Array[Byte], UInt32) -> Unit
+
+pub fn write_u8(Array[Byte], Byte) -> Unit
+
+pub fn write_varint(Array[Byte], Int32) -> Unit
+
+pub fn write_varint64(Array[Byte], UInt64) -> Unit
+
+pub fn write_zigzag64(Array[Byte], Int64) -> Unit
+
+// Errors
+pub(all) suberror CodecError {
+  UnexpectedEof
+  VarintOverflow
+  InvalidUtf8
+  BadMagic
+  BadVersion(Int32)
+  CrcMismatch(UInt32, UInt32)
+  EmptyChunk
+  InvalidEncoding(String)
+} derive(Eq, @debug.Debug)
+pub fn CodecError::equal(Self, Self) -> Bool
+pub fn CodecError::not_equal(Self, Self) -> Bool
+pub fn CodecError::output(Self, &Logger) -> Unit
+pub fn CodecError::to_repr(Self) -> @debug.Repr
+pub fn CodecError::to_string(Self) -> String
+pub impl Show for CodecError
+
+// Types and methods
+pub(all) struct DatabaseSnapshot {
+  database : @core.Database
+  wal_checkpoint : WalCheckpoint?
+}
+
+pub struct Reader {
+  data : Bytes
+  mut pos : Int32
+}
+pub fn Reader::new(Bytes) -> Self
+pub fn Reader::read_byte(Self) -> Byte raise CodecError
+pub fn Reader::read_bytes(Self, Int32) -> Bytes raise CodecError
+pub fn Reader::read_f64_le(Self) -> Double raise CodecError
+pub fn Reader::read_i64_le(Self) -> Int64 raise CodecError
+pub fn Reader::read_string(Self) -> String raise CodecError
+pub fn Reader::read_u32_le(Self) -> UInt32 raise CodecError
+pub fn Reader::read_u8(Self) -> Byte raise CodecError
+pub fn Reader::read_varint(Self) -> Int32 raise CodecError
+pub fn Reader::read_varint64(Self) -> UInt64 raise CodecError
+pub fn Reader::read_zigzag64(Self) -> Int64 raise CodecError
+pub fn Reader::remaining(Self) -> Int32
+
+pub(all) struct WalCheckpoint {
+  offset_bytes : UInt64
+  prefix_sha256 : Bytes
+} derive(Eq, @debug.Debug)
+pub fn WalCheckpoint::equal(Self, Self) -> Bool
+pub fn WalCheckpoint::not_equal(Self, Self) -> Bool
+pub fn WalCheckpoint::to_repr(Self) -> @debug.Repr
+
+pub(all) struct WalEntry {
+  metric : String
+  labels : @core.Labels
+  timestamp_ms : Int64
+  value : Double
+} derive(Eq, @debug.Debug)
+pub fn WalEntry::equal(Self, Self) -> Bool
+pub fn WalEntry::not_equal(Self, Self) -> Bool
+pub fn WalEntry::to_repr(Self) -> @debug.Repr
+
+pub(all) struct WalRecovery {
+  entries : Array[WalEntry]
+  consumed_bytes : Int32
+  stopped_reason : String?
+  checkpoint_error : Bool
+} derive(Eq, @debug.Debug)
+pub fn WalRecovery::equal(Self, Self) -> Bool
+pub fn WalRecovery::not_equal(Self, Self) -> Bool
+pub fn WalRecovery::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

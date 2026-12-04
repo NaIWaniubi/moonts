@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>MoonTS · 时序数据库恢复实验室</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MoonTS 首页">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>
+          <strong>MoonTS</strong>
+          <small>时序数据库恢复实验室</small>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="protocol-pill">moonts-web-v2</span>
+        <span class="core-status" id="core-status"><i></i> 正在装载 WASM 核心</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">MoonBit / WASM / 可观测存储</p>
+          <h1>让每一次崩溃，都有可验证的恢复路径。</h1>
+          <p class="hero-copy">在浏览器里写入真实样本、执行 PromQL、撕裂 WAL、翻转 CRC，再重启恢复。所有点数、压缩率、查询延迟与停止原因均由 MoonBit WASM 核心计算。</p>
+        </div>
+        <div class="hero-signal" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <aside class="panel experiment-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">实验预设</p>
+              <h2>三条验收路径</h2>
+            </div>
+            <span class="count-badge">03</span>
+          </div>
+          <button class="experiment-card" data-preset="normal">
+            <span class="experiment-index">01</span>
+            <span class="experiment-body">
+              <strong>正常写入</strong>
+              <small>样本落盘 → PromQL → 指标基线</small>
+            </span>
+            <span class="experiment-arrow">↗</span>
+          </button>
+          <button class="experiment-card" data-preset="crash">
+            <span class="experiment-index">02</span>
+            <span class="experiment-body">
+              <strong>崩溃恢复</strong>
+              <small>截断尾帧 → 有效前缀重放 → 检查点</small>
+            </span>
+            <span class="experiment-arrow">↗</span>
+          </button>
+          <button class="experiment-card" data-preset="corrupt">
+            <span class="experiment-index">03</span>
+            <span class="experiment-body">
+              <strong>损坏拒绝</strong>
+              <small>翻转载荷 → CRC 拒绝 → 安全恢复</small>
+            </span>
+            <span class="experiment-arrow">↗</span>
+          </button>
+          <div class="experiment-note">
+            <span>核心边界</span>
+            <p>单进程、追加写、非分布式。WAL 损坏时只接受首个损坏帧之前的完整前缀。</p>
+          </div>
+        </aside>
+
+        <section class="panel control-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">实验控制台</p>
+              <h2>构造一份可恢复数据</h2>
+            </div>
+            <span class="live-badge"><i></i> 真实核心</span>
+          </div>
+
+          <div class="control-grid">
+            <label>样本数<input id="points" type="number" min="1" max="10000" value="180"></label>
+            <label>指标名<input id="metric" type="text" value="requests" spellcheck="false"></label>
+            <label>起始时间戳<input id="start-ms" type="number" value="0" step="1000"></label>
+            <label>采样间隔 ms<input id="step-ms" type="number" min="1" value="1000"></label>
+            <label>基线值<input id="base-value" type="number" value="50" step="0.5"></label>
+            <label>波动幅度<input id="amplitude" type="number" value="10" step="0.5"></label>
+            <label>噪声种子<input id="seed" type="number" value="7"></label>
+            <label>查询次数<input id="query-runs" type="number" min="1" max="100" value="5"></label>
+          </div>
+
+          <div class="query-row">
+            <label class="query-field">PromQL 表达式<input id="promql" type="text" value="rate(requests[5s])" spellcheck="false"></label>
+            <label>评估时间戳<input id="eval-ms" type="number" value="179000" step="1000"></label>
+          </div>
+
+          <div class="action-row">
+            <button class="button primary" id="write-button">写入样本</button>
+            <button class="button" id="query-button">执行 PromQL</button>
+            <button class="button warning" id="torn-button">撕裂 WAL</button>
+            <button class="button danger" id="crc-button">翻转 CRC</button>
+            <button class="button accent" id="recover-button">重启恢复</button>
+            <button class="button ghost" id="reset-button">重置</button>
+          </div>
+          <div class="status-line" role="status" aria-live="polite">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">准备就绪，选择一条实验路径或手动操作。</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel workflow-panel" aria-label="实验流程">
+        <div class="workflow-step active" data-step="1"><span>01</span><div><strong>写入</strong><small>WAL 追加</small></div></div>
+        <div class="workflow-link"></div>
+        <div class="workflow-step" data-step="2"><span>02</span><div><strong>查询</strong><small>PromQL 执行</small></div></div>
+        <div class="workflow-link"></div>
+        <div class="workflow-step" data-step="3"><span>03</span><div><strong>故障</strong><small>撕裂 / 损坏</small></div></div>
+        <div class="workflow-link"></div>
+        <div class="workflow-step" data-step="4"><span>04</span><div><strong>恢复</strong><small>前缀重放</small></div></div>
+        <div class="workflow-link"></div>
+        <div class="workflow-step" data-step="5"><span>05</span><div><strong>对比</strong><small>点数与原因</small></div></div>
+      </section>
+
+      <section class="kpi-grid" aria-label="核心指标">
+        <article class="kpi-card"><span>恢复后点数</span><strong id="kpi-samples">—</strong><small id="kpi-samples-note">等待写入</small></article>
+        <article class="kpi-card"><span>Chunk 数量</span><strong id="kpi-chunks">—</strong><small id="kpi-chunks-note">等待写入</small></article>
+        <article class="kpi-card"><span>压缩率</span><strong id="kpi-ratio">—</strong><small id="kpi-ratio-note">原始 / 编码字节</small></article>
+        <article class="kpi-card"><span>查询 p95</span><strong id="kpi-p95">—</strong><small id="kpi-p95-note">WASM 核心计时</small></article>
+        <article class="kpi-card"><span>WAL 停止原因</span><strong class="text-value" id="kpi-stop">—</strong><small id="kpi-stop-note">尚未执行恢复</small></article>
+        <article class="kpi-card"><span>WAL 帧</span><strong id="kpi-frames">—</strong><small id="kpi-frames-note">有效 / 拒绝</small></article>
+      </section>
+
+      <div class="visual-grid">
+        <section class="panel chart-panel">
+          <div class="panel-heading compact">
+            <div><p class="section-kicker">样本视图</p><h2>写入序列与查询结果</h2></div>
+            <span class="legend"><i class="legend-line"></i> 样本 <i class="legend-point"></i> 查询</span>
+          </div>
+          <canvas id="chart" width="1200" height="420" aria-label="时间序列样本折线图">当前浏览器不支持 Canvas。</canvas>
+          <div class="chart-footer"><span id="chart-range">时间范围 —</span><span id="chart-count">0 个样本</span></div>
+        </section>
+
+        <section class="panel chunk-panel">
+          <div class="panel-heading compact">
+            <div><p class="section-kicker">压缩层</p><h2>Chunk 真实编码</h2></div>
+            <span class="mini-tag">delta-of-delta + XOR</span>
+          </div>
+          <div id="chunk-list" class="chunk-list"><p class="empty-state">写入样本后显示每个 chunk 的原始字节、编码字节与压缩率。</p></div>
+        </section>
+
+        <section class="panel wal-panel">
+          <div class="panel-heading compact">
+            <div><p class="section-kicker">预写日志</p><h2>WAL 帧扫描</h2></div>
+            <span id="wal-summary" class="mini-tag">0 字节</span>
+          </div>
+          <div id="wal-grid" class="wal-grid"><p class="empty-state">每个方块代表一个真实 WAL 帧；颜色表示 CRC 校验结果。</p></div>
+          <div class="wal-legend"><span><i class="valid"></i> 有效</span><span><i class="truncated"></i> 截断</span><span><i class="crc"></i> CRC 损坏</span></div>
+        </section>
+
+        <section class="panel timeline-panel">
+          <div class="panel-heading compact">
+            <div><p class="section-kicker">恢复路径</p><h2>重启时间线</h2></div>
+            <span id="recovery-badge" class="mini-tag">未开始</span>
+          </div>
+          <ol id="timeline" class="timeline"><li class="empty-state">执行“重启恢复”后，这里展示扫描、校验、重放与检查点步骤。</li></ol>
+        </section>
+      </div>
+
+      <section class="panel compare-panel">
+        <div class="panel-heading compact">
+          <div><p class="section-kicker">验收对比</p><h2>恢复前后一致性</h2></div>
+          <span class="mini-tag">同一 MoonBit 核心</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>指标</th><th>故障前</th><th>恢复后</th><th>差异</th></tr></thead>
+            <tbody id="compare-body">
+              <tr><td>存储点数</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>查询结果点数</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>Chunk 数</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>查询 p95</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>stopped_reason</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="panel evidence-panel">
+        <summary>查看原始 JSON 证据 <span>由 WASM 核心原样返回</span></summary>
+        <pre id="evidence-output">尚无实验数据。</pre>
+      </details>
+    </main>
+
+    <footer>
+      <span>MoonTS · 纯 MoonBit 核心 · 浏览器内真实恢复</span>
+      <span>无服务端 · 无伪造指标 · 无分布式承诺</span>
+    </footer>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

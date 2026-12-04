@@ -1,0 +1,15 @@
+import {
+  "MoonBitNine/moonts/src/core" @core,
+  "MoonBitNine/moonts/src/codec" @codec,
+  "MoonBitNine/moonts/src/promql" @promql,
+  "MoonBitNine/moonts/src/native" @native,
+  "moonbitlang/async",
+  "moonbitlang/async/fs" @fs,
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+  "moonbitlang/core/bench",
+  "moonbitlang/x/sys" @sys,
+}
+
+pkgtype(kind: "executable")

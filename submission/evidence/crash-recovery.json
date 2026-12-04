@@ -1,0 +1,8 @@
+﻿{
+    "forced_termination":  true,
+    "recovered_samples":  488,
+    "recovered_series":  1,
+    "wal_stopped_reason":  null,
+    "post_recover_samples":  488,
+    "passed":  true
+}

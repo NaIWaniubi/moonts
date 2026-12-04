@@ -1,0 +1,28 @@
+browser smoke: 3 passed
+{
+  "normal": {
+    "samples": "180",
+    "chunks": "2",
+    "compression": "1.50×",
+    "p95": "0.400 ms",
+    "wal_frames": "180"
+  },
+  "crash": {
+    "samples": "239",
+    "stopped_reason": "truncated frame payload",
+    "timeline_entries": 4,
+    "compare_samples": "存储点数\t240\t239\t-1"
+  },
+  "corrupt": {
+    "samples": "179",
+    "stopped_reason": "frame CRC mismatch",
+    "wal_summary": "9,180 字节"
+  },
+  "mobile_overflow_px": 0,
+  "console_errors": [],
+  "page_errors": [],
+  "screenshots": [
+    "submission/evidence/recovery-lab-desktop.png",
+    "submission/evidence/recovery-lab-mobile.png"
+  ]
+}

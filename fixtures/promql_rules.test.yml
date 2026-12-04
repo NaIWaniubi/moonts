@@ -1,0 +1,36 @@
+rule_files: []
+
+evaluation_interval: 1s
+
+tests:
+  - interval: 1s
+    input_series:
+      - series: 'cpu{job="api",host="a"}'
+        values: '0+10x10'
+      - series: 'cpu{job="api",host="b"}'
+        values: '0+10x10'
+    promql_expr_test:
+      - expr: rate(cpu[5s])
+        eval_time: 10s
+        exp_samples:
+          - labels: '{job="api",host="a"}'
+            value: 10
+          - labels: '{job="api",host="b"}'
+            value: 10
+      - expr: sum by (job) (rate(cpu[5s]))
+        eval_time: 10s
+        exp_samples:
+          - labels: '{job="api"}'
+            value: 20
+      - expr: topk(1, cpu)
+        eval_time: 10s
+        exp_samples:
+          - labels: 'cpu{job="api",host="a"}'
+            value: 100
+      - expr: avg_over_time(cpu[5s])
+        eval_time: 10s
+        exp_samples:
+          - labels: '{job="api",host="a"}'
+            value: 80
+          - labels: '{job="api",host="b"}'
+            value: 80

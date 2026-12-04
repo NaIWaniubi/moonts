@@ -1,0 +1,291 @@
+project=moonts
+commit=ac7d06e7d32b2827d118339df8c60b6483951453
+date_utc=2026-11-29T23:57:36Z
+method=git clone --no-hardlinks; no _build or .mooncakes copied
+
+== update ==
+Registry index updated successfully
+Symbols updated successfully
+
+== check ==
+Using cached moonbitlang/x@0.5.6
+Using cached moonbitlang/async@0.22.4
+Finished. moon: ran 38 tasks, now up to date
+
+== test ==
+dir.c
+stub.c
+watch_inotify.c
+watch_kqueue.c
+watch_windows.c
+stub.c
+stub.c
+epoll.c
+event_bus.c
+fs.c
+E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\.mooncakes\moonbitlang\async\src\internal\event_loop\fs.c(32): warning C4005: “EINVAL”: 宏重定义
+C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\errno.h(78): note: 参见“EINVAL”的前一个定义
+io_unix.c
+io_windows.c
+iocp.c
+kqueue.c
+process.c
+signal.c
+stdio.c
+thread_pool.c
+stub.c
+stub.c
+stub.c
+stub.c
+backtrace.c
+c_buffer.c
+dir.c
+env.c
+epoll.c
+event_bus.c
+fd_util.c
+fs.c
+io_unix.c
+io_windows.c
+iocp.c
+kqueue.c
+openssl.c
+process.c
+runtime.c
+schannel.c
+signal.c
+socket.c
+stdio.c
+sync_io.c
+thread_pool.c
+utf.c
+watch_inotify.c
+watch_kqueue.c
+watch_windows.c
+native_stub.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\codec\codec.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\codec\codec.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\core\core.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\core\core.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\core\core.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\core\core.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\native\native.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\native\native.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\native\native.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\native\native.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\promql\promql.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\promql\promql.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\promql\promql.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\promql\promql.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\codec\codec.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\codec\codec.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\web\web.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\web\web.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\web\web.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\src\web\web.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\cmd\main\main.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\cmd\main\main.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\debug\test\cmd\main\main.blackbox_test.exp
+Total tests: 37, passed: 37, failed: 0.
+
+== native ==
+watch_kqueue.c
+io_unix.c
+watch_inotify.c
+epoll.c
+stub.c
+kqueue.c
+signal.c
+fs.c
+E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\.mooncakes\moonbitlang\async\src\internal\event_loop\fs.c(32): warning C4005: “EINVAL”: 宏重定义
+C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\errno.h(78): note: 参见“EINVAL”的前一个定义
+stub.c
+dir.c
+stub.c
+event_bus.c
+iocp.c
+stub.c
+stub.c
+io_windows.c
+watch_windows.c
+stdio.c
+stub.c
+c_buffer.c
+process.c
+thread_pool.c
+epoll.c
+stub.c
+io_unix.c
+kqueue.c
+openssl.c
+dir.c
+runtime.c
+iocp.c
+event_bus.c
+backtrace.c
+fs.c
+io_windows.c
+fd_util.c
+env.c
+signal.c
+process.c
+socket.c
+stdio.c
+utf.c
+sync_io.c
+schannel.c
+watch_inotify.c
+thread_pool.c
+watch_kqueue.c
+native_stub.c
+watch_windows.c
+main.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\release\build\cmd\main\main.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\release\build\cmd\main\main.exp
+Finished. moon: ran 85 tasks, now up to date
+Artifacts:
+  MoonBitNine/moonts/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\native\release\build\cmd\main\main.exe
+
+== wasm ==
+Finished. moon: ran 6 tasks, now up to date
+Artifacts:
+  MoonBitNine/moonts/src/web  wasm  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moonts\_build\wasm\release\build\src\web\web.wasm
+staged web/main.wasm (150192 bytes)
+
+== cli help ==
+usage: moonts insert --db DIR metric timestamp_ms value [key=value ...]
+       moonts ingest --db DIR --points N
+       moonts query --db DIR metric [key=value ...] --start MS --end MS
+       moonts promql --db DIR EXPR --eval MS
+       moonts stats --db DIR
+       moonts recover --db DIR
+       moonts bench --points N
+
+== node ==
+moonts wasm smoke: 32 samples, 1 series
+✔ test\web_node_check.mjs (135.5667ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.9907
+moonts cli contract: insert/query/promql/recover/checkpoint passed
+
+== external ==
+{
+  "promtool": "not run",
+  "cases": [
+    {
+      "expr": "rate(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          10.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          10.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          10.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          10.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "sum by (job) (rate(cpu[5s]))",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "topk(1, cpu)",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          100.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "avg_over_time(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          80.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          80.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          80.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          80.0
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}
+
+overall=passed

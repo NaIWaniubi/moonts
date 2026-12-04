@@ -1,0 +1,124 @@
+{
+  "promtool": "not run",
+  "cases": [
+    {
+      "expr": "rate(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          10.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          10.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          10.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          10.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "sum by (job) (rate(cpu[5s]))",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "job": "api"
+          },
+          20.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "topk(1, cpu)",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          100.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          100.0
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "expr": "avg_over_time(cpu[5s])",
+      "eval_ms": 10000,
+      "expected": [
+        [
+          {
+            "job": "api",
+            "host": "a"
+          },
+          80.0
+        ],
+        [
+          {
+            "job": "api",
+            "host": "b"
+          },
+          80.0
+        ]
+      ],
+      "actual": [
+        [
+          {
+            "host": "a",
+            "job": "api"
+          },
+          80.0
+        ],
+        [
+          {
+            "host": "b",
+            "job": "api"
+          },
+          80.0
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

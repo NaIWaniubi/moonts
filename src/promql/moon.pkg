@@ -1,0 +1,5 @@
+import {
+  "MoonBitNine/moonts/src/core" @core,
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/debug",
+}
