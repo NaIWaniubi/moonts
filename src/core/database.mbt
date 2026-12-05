@@ -36,7 +36,11 @@ fn partition_start(timestamp_ms : Int64, span_ms : Int64) -> Int64 {
   if timestamp_ms < 0 && timestamp_ms % span_ms != 0 {
     quotient -= 1
   }
-  quotient * span_ms
+  if quotient < -9_223_372_036_854_775_808L / span_ms {
+    -9_223_372_036_854_775_808L
+  } else {
+    quotient * span_ms
+  }
 }
 
 ///|
@@ -135,7 +139,7 @@ pub fn Database::query_range(
   end_ms : Int64,
   step_ms : Int64,
 ) -> Array[Series] {
-  if step_ms <= 0 {
+  if step_ms <= 0 || start_ms > end_ms {
     return []
   }
   let selected = self.select(metric, matchers, start_ms, end_ms)
@@ -158,6 +162,9 @@ pub fn Database::query_range(
       if all[index].timestamp_ms <= timestamp {
         samples.push({ timestamp_ms: timestamp, value: all[index].value })
       }
+      if timestamp > 9_223_372_036_854_775_807L - step_ms {
+        break
+      }
       timestamp += step_ms
     }
     out.push({ key: series.key, chunks: [{ start_ms: start_ms, samples }] })
@@ -168,6 +175,9 @@ pub fn Database::query_range(
 ///|
 pub fn Database::apply_retention(self : Database, now_ms : Int64) -> Int {
   if self.config.retention_ms <= 0 {
+    return 0
+  }
+  if now_ms < -9_223_372_036_854_775_808L + self.config.retention_ms {
     return 0
   }
   let cutoff = now_ms - self.config.retention_ms
@@ -228,11 +238,12 @@ pub fn Database::downsample(self : Database, metric : String, bucket_ms : Int64)
     }
     let chunks : Array[Chunk] = []
     for (bucket, samples) in grouped.iter() {
-      let mut sum = 0.0
-      for sample in samples {
-        sum += sample.value
+      let mut mean = 0.0
+      for i in 0..<samples.length() {
+        let count = (i + 1).to_double()
+        mean = mean * ((count - 1.0) / count) + samples[i].value / count
       }
-      chunks.push({ start_ms: bucket, samples: [{ timestamp_ms: bucket, value: sum / samples.length().to_double() }] })
+      chunks.push({ start_ms: bucket, samples: [{ timestamp_ms: bucket, value: mean }] })
       buckets += 1
     }
     chunks.sort_by(fn(a, b) { a.start_ms.compare(b.start_ms) })

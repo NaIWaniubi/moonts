@@ -124,6 +124,9 @@ pub fn Reader::read_varint64(self : Reader) -> UInt64 raise CodecError {
   let mut shift = 0
   while true {
     let byte = self.read_byte().to_int()
+    if shift == 63 && (byte & 0xFE) != 0 {
+      raise CodecError::VarintOverflow
+    }
     result = result | ((byte & 0x7F).to_uint64() << shift)
     if byte < 0x80 {
       return result
@@ -280,6 +283,17 @@ pub fn encode_chunk(chunk : @core.Chunk) -> Bytes raise CodecError {
   if chunk.samples.length() == 0 {
     raise CodecError::EmptyChunk
   }
+  if !finite64(chunk.samples[0].value) {
+    raise CodecError::InvalidEncoding("non-finite sample value")
+  }
+  for i in 1..<chunk.samples.length() {
+    if chunk.samples[i].timestamp_ms < chunk.samples[i - 1].timestamp_ms {
+      raise CodecError::InvalidEncoding("decreasing sample timestamp")
+    }
+    if !finite64(chunk.samples[i].value) {
+      raise CodecError::InvalidEncoding("non-finite sample value")
+    }
+  }
   let buf : Array[Byte] = []
   push_magic(buf, "MTS1")
   write_u8(buf, 1)
@@ -318,6 +332,11 @@ pub fn encode_chunk(chunk : @core.Chunk) -> Bytes raise CodecError {
   Bytes::from_array(buf[:])
 }
 
+fn finite64(value : Double) -> Bool {
+  let bits = value.reinterpret_as_uint64()
+  (bits & 0x7FF0000000000000UL) != 0x7FF0000000000000UL
+}
+
 ///|
 pub fn decode_chunk(data : Bytes) -> @core.Chunk raise CodecError {
   if data.length() < 22 {
@@ -354,6 +373,9 @@ pub fn decode_chunk(data : Bytes) -> @core.Chunk raise CodecError {
   }
   let first_timestamp = reader.read_i64_le()
   let first_value = reader.read_f64_le()
+  if !finite64(first_value) {
+    raise CodecError::InvalidEncoding("non-finite sample value")
+  }
   let samples : Array[@core.Sample] = [{ timestamp_ms: first_timestamp, value: first_value }]
   let mut previous_timestamp = first_timestamp
   let mut previous_delta = 0L
@@ -376,6 +398,12 @@ pub fn decode_chunk(data : Bytes) -> @core.Chunk raise CodecError {
         (samples[samples.length() - 1].value.reinterpret_as_uint64() ^ xor).reinterpret_as_double()
       }
       _ => raise CodecError::InvalidEncoding("invalid XOR flag")
+    }
+    if timestamp < previous_timestamp {
+      raise CodecError::InvalidEncoding("decreasing sample timestamp")
+    }
+    if !finite64(value) {
+      raise CodecError::InvalidEncoding("non-finite sample value")
     }
     samples.push({ timestamp_ms: timestamp, value })
     previous_delta = timestamp - previous_timestamp

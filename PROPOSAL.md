@@ -30,7 +30,7 @@ MoonTS 用纯 MoonBit 实现标签序列、时间分区 chunk、delta-of-delta �
 
 ## 验证结果
 
-- 37/37 MoonBit 测试，`moon check --deny-warn` 通过。
+- 46/46 MoonBit 测试，`moon check --deny-warn` 通过。
 - promtool 3.5.0 验证 fixture，4/4 MoonTS 查询对拍一致。
 - 强制终止 ingest 后恢复 488 个已确认样本，snapshot 重放数量一致。
 - 100 万点：717,045 points/s，压缩比 2.92×，查询 p95 52.90 ms。

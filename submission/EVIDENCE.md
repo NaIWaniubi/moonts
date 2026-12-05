@@ -162,3 +162,23 @@ page_errors: []
 - WAL 首次创建后同步目录项；后续 append 仍使用文件 `sync=Full`。
 - `recover` 创建或截断 WAL 后同样同步目录项，避免空 WAL 目录项未持久化导致首次 append 丢失。
 - 主线程复验：MoonBit 37/37、native/WASM 150,192 字节、Node smoke、CLI checkpoint 契约、PromQL 4/4。
+
+## 2026-12-05 optimization
+
+- Added regressions for 64-bit varint overflow, non-finite chunk values, decreasing chunk timestamps, overflow-safe downsampling, and range queries at the Int64 boundary.
+- `moon check --deny-warn`: passed.
+- `moon test -j 1`: 42/42 passed.
+- Native release build: passed.
+- WASM release build and Node smoke: passed; staged `web/main.wasm` 150,617 bytes.
+
+## 2026-12-05 critic remediation
+
+- Prevented retention cutoff underflow from deleting valid samples.
+- Clamped underflowing downsample bucket starts to `Int64::MIN`.
+- Made chunk encoding reject non-finite values and decreasing timestamps.
+- Added regressions for all three cases; MoonBit tests are now 46/46.
+
+## 2026-12-05 promtool installation and rerun
+
+- Installed Prometheus 3.5.0 at `E:\myzcode\tools\prometheus\prometheus-3.5.0.windows-amd64\promtool.exe`.
+- Reran `python -I scripts/promql_crosscheck.py --promtool <promtool>`: `promtool=SUCCESS`, 4/4 cases matched.

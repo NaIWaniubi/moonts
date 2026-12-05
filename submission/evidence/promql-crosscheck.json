@@ -1,5 +1,5 @@
 {
-  "promtool": "not run",
+  "promtool": "SUCCESS",
   "cases": [
     {
       "expr": "rate(cpu[5s])",

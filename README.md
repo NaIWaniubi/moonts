@@ -89,7 +89,7 @@ Semantics are intentionally explicit: range selectors are left-open/right-closed
 
 | Check | Local result |
 |---|---|
-| MoonBit unit/mutation tests | **37/37** |
+| MoonBit unit/mutation tests | **46/46** |
 | `moon check --deny-warn` | passed |
 | Native release build | passed |
 | WASM release build + Node smoke | passed, 32 samples |

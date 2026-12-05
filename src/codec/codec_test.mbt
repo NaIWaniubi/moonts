@@ -23,6 +23,58 @@ test "varint rejects truncated and overflowing input" {
   assert_true((overflow.read_varint() catch { _ => -999 }) == -999)
 }
 
+test "varint64 rejects a tenth byte with excess bits" {
+  let data : Array[Byte] = [0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x03]
+  let reader = @codec.Reader::new(Bytes::from_array(data[:]))
+  assert_true((reader.read_varint64() catch { _ => 0UL }) == 0UL)
+}
+
+test "chunk decoder rejects non finite values with a valid checksum" {
+  let buf : Array[Byte] = []
+  for byte in @utf8.encode("MTS1").iter() {
+    buf.push(byte)
+  }
+  @codec.write_u8(buf, 1)
+  @codec.write_u8(buf, 1)
+  @codec.write_u32_le(buf, 1U)
+  @codec.write_i64_le(buf, 0L)
+  @codec.write_f64_le(buf, 0.0 / 0.0)
+  let body = Bytes::from_array(buf[:])
+  @codec.write_u32_le(buf, @codec.crc32(body))
+  let rejected = @codec.decode_chunk(Bytes::from_array(buf[:])) catch { _ => { start_ms: 0L, samples: [] } }
+  assert_eq(rejected.samples.length(), 0)
+}
+
+test "chunk decoder rejects decreasing timestamps with a valid checksum" {
+  let buf : Array[Byte] = []
+  for byte in @utf8.encode("MTS1").iter() {
+    buf.push(byte)
+  }
+  @codec.write_u8(buf, 1)
+  @codec.write_u8(buf, 1)
+  @codec.write_u32_le(buf, 2U)
+  @codec.write_i64_le(buf, 1000L)
+  @codec.write_f64_le(buf, 1.0)
+  @codec.write_zigzag64(buf, -1000L)
+  @codec.write_u8(buf, 0)
+  let body = Bytes::from_array(buf[:])
+  @codec.write_u32_le(buf, @codec.crc32(body))
+  let rejected = @codec.decode_chunk(Bytes::from_array(buf[:])) catch { _ => { start_ms: 0L, samples: [] } }
+  assert_eq(rejected.samples.length(), 0)
+}
+
+test "chunk encoder rejects non finite values" {
+  let samples : Array[@core.Sample] = [{ timestamp_ms: 0L, value: 0.0 / 0.0 }]
+  let _ = @codec.encode_chunk({ start_ms: 0L, samples }) catch { _ => return () }
+  fail("non-finite chunk accepted")
+}
+
+test "chunk encoder rejects decreasing timestamps" {
+  let samples : Array[@core.Sample] = [{ timestamp_ms: 1000L, value: 1.0 }, { timestamp_ms: 999L, value: 2.0 }]
+  let _ = @codec.encode_chunk({ start_ms: 1000L, samples }) catch { _ => return () }
+  fail("decreasing chunk timestamps accepted")
+}
+
 test "strings preserve unicode and reject bad utf8" {
   let buf : Array[Byte] = []
   @codec.write_string(buf, "hello 世界 🚀")
