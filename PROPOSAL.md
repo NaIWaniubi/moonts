@@ -43,3 +43,7 @@ native CLI 完成 insert → query → PromQL → recover；WASM 页面生成序
 ## 边界与后续
 
 v1 为单进程追加写，不支持分布式、远程写和完整 PromQL。后续增加乱序写入、对象存储后端与更广 PromQL 覆盖。
+
+## 开源许可
+
+Apache-2.0，仓库根目录提供 `LICENSE`。
