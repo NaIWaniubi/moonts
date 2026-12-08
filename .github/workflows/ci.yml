@@ -48,6 +48,9 @@ jobs:
       - name: Build and stage WASM
         run: bash web/build.sh
 
+      - name: Third-party distribution check
+        run: node scripts/check_third_party.mjs
+
       - name: WASM smoke
         run: node test/web_node_check.mjs
 
@@ -73,9 +76,15 @@ jobs:
         with:
           name: moonts-${{ runner.os }}
           path: |
+            LICENSE
+            NOTICE
+            THIRD_PARTY_NOTICES.md
             _build/native/release/build/cmd/main/main.exe
             _build/wasm/release/build/src/web/web.wasm
             web/main.wasm
+            web/LICENSE-APACHE-2.0.txt
+            web/NOTICE
+            web/THIRD_PARTY_NOTICES.md
             bench/latest.json
             submission/evidence/*.json
 

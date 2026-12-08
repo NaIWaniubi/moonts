@@ -46,4 +46,4 @@ v1 为单进程追加写，不支持分布式、远程写和完整 PromQL。后�
 
 ## 开源许可
 
-Apache-2.0，仓库根目录提供 `LICENSE`。
+MoonTS 本体采用 Apache-2.0，仓库根目录提供 `LICENSE`。WASM 实际编译进入 `moonbitlang/core` 的 `bench/env/json/math/string/encoding/utf8/debug/hashmap` 模块，并使用 `moonbitlang/x/crypto`；相关版本、来源和许可映射见 `THIRD_PARTY_NOTICES.md`。`moonbitlang/core` 上游 NOTICE 已固定快照并逐字保留在根目录与 `web/NOTICE`，浏览器产物同目录附带 Apache-2.0 全文和第三方清单。`web/build.sh` 每次构建同步这些文件，CI 运行 `node scripts/check_third_party.mjs` 校验分发完整性。

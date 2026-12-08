@@ -182,3 +182,11 @@ page_errors: []
 
 - Installed Prometheus 3.5.0 at `E:\myzcode\tools\prometheus\prometheus-3.5.0.windows-amd64\promtool.exe`.
 - Reran `python -I scripts/promql_crosscheck.py --promtool <promtool>`: `promtool=SUCCESS`, 4/4 cases matched.
+
+## 2026-12-08 许可与分发整改
+
+- 固定 `moonbitlang/core` NOTICE 快照 `e258d114cac4c458dfc7be6b31ada7ce35bbefc0`，逐字保留在根目录 `NOTICE`。
+- 新增 `THIRD_PARTY_NOTICES.md`，列明 WASM 实际依赖的 8 个 `moonbitlang/core/*` 模块、`moonbitlang/x/crypto`，以及 CLI 专用 `moonbitlang/async`。
+- `web/build.sh` 现在同步 `web/LICENSE-APACHE-2.0.txt`、`web/NOTICE`、`web/THIRD_PARTY_NOTICES.md`，并运行 `node scripts/check_third_party.mjs` 校验根目录与浏览器副本一致。
+- CI 增加第三方分发门禁，上传产物包含 LICENSE、NOTICE 与第三方清单。
+- 本轮复验：`moon check --deny-warn` 通过；MoonBit 46/46；native/WASM 构建通过；第三方门禁通过；WASM 协议测试 8/8；CLI insert/query/promql/recover/checkpoint 契约通过。

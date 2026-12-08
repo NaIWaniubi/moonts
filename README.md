@@ -126,8 +126,9 @@ bash test/crash_recovery.sh
 
 ## Dependencies and licenses
 
-- `moonbitlang/async` 0.22.4 — Apache-2.0, native filesystem/runtime for the CLI.
-- `moonbitlang/x` 0.5.6 — Apache-2.0, process exit helper.
-- Prometheus 3.5.0 `promtool` — Apache-2.0, external validation only; not a runtime dependency.
+- `moonbitlang/core` (MoonBit `0.1.20261023`) — Apache-2.0 with additional upstream attributions. The WASM build uses `bench`, `env`, `json`, `math`, `string`, `encoding/utf8`, `debug`, and `hashmap`; the full upstream notice is preserved in [`NOTICE`](NOTICE).
+- `moonbitlang/x` 0.5.6 — Apache-2.0; `x/crypto` is used by the codec and is therefore part of the WASM dependency closure.
+- `moonbitlang/async` 0.22.4 — Apache-2.0, native filesystem/runtime for the CLI only.
+- Prometheus 3.5.0 `promtool` — Apache-2.0, external validation only; not a runtime or distributed dependency.
 
-MoonTS is Apache-2.0.
+MoonTS is Apache-2.0. The complete dependency-to-artifact map is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The browser distribution carries adjacent copies at [`web/LICENSE-APACHE-2.0.txt`](web/LICENSE-APACHE-2.0.txt), [`web/NOTICE`](web/NOTICE), and [`web/THIRD_PARTY_NOTICES.md`](web/THIRD_PARTY_NOTICES.md). `web/build.sh` refreshes these files and `node scripts/check_third_party.mjs` rejects missing or divergent copies.
