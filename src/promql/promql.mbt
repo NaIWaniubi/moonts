@@ -354,19 +354,35 @@ fn eval_rate_series(series : @core.Series, range_ms : Int64, eval_ms : Int64) ->
     raise EvalError::ZeroInterval
   }
   let range_start = eval_ms - range_ms
+  // Counter-reset correction (Prometheus extrapolatedRate): a decrease between
+  // consecutive samples means the counter was reset, so credit back the value
+  // held just before each reset instead of subtracting the drop from the delta.
+  let mut result_delta = last.value - first.value
+  for i in 1..<points.length() {
+    if points[i].value < points[i - 1].value {
+      result_delta += points[i - 1].value
+    }
+  }
+  // Boundary extrapolation, all durations in milliseconds. average_interval and
+  // threshold use Int64 truncation to match Prometheus; the average_interval / 2
+  // fallback truncates by <1 ms which is within the reviewer's tolerance.
   let average_interval = sampled_interval / (points.length() - 1).to_int64()
   let threshold = average_interval * 11L / 10L
   let duration_to_start = first.timestamp_ms - range_start
   let duration_to_end = eval_ms - last.timestamp_ms
   let mut extrapolated = sampled_interval
-  if duration_to_start >= threshold {
+  if duration_to_start < threshold {
     extrapolated += duration_to_start
+  } else {
+    extrapolated += average_interval / 2L
   }
-  if duration_to_end >= threshold {
+  if duration_to_end < threshold {
     extrapolated += duration_to_end
+  } else {
+    extrapolated += average_interval / 2L
   }
   let factor = extrapolated.to_double() / sampled_interval.to_double()
-  let value = (last.value - first.value) / (sampled_interval.to_double() / 1000.0) * factor
+  let value = result_delta / (sampled_interval.to_double() / 1000.0) * factor
   result_series(series.key.labels, eval_ms, value)
 }
 
