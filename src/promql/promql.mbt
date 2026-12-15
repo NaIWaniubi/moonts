@@ -363,26 +363,35 @@ fn eval_rate_series(series : @core.Series, range_ms : Int64, eval_ms : Int64) ->
       result_delta += points[i - 1].value
     }
   }
-  // Boundary extrapolation, all durations in milliseconds. average_interval and
-  // threshold use Int64 truncation to match Prometheus; the average_interval / 2
-  // fallback truncates by <1 ms which is within the reviewer's tolerance.
-  let average_interval = sampled_interval / (points.length() - 1).to_int64()
-  let threshold = average_interval * 11L / 10L
-  let duration_to_start = first.timestamp_ms - range_start
-  let duration_to_end = eval_ms - last.timestamp_ms
-  let mut extrapolated = sampled_interval
-  if duration_to_start < threshold {
-    extrapolated += duration_to_start
-  } else {
-    extrapolated += average_interval / 2L
+  // Boundary extrapolation and rate conversion, following Prometheus
+  // extrapolatedRate exactly (promql/functions.go), all durations in seconds:
+  //   factor = (sampled + durationToStart + durationToEnd) / sampled
+  //   if isRate: factor /= range_seconds
+  //   value = resultDelta * factor
+  // The previous code multiplied by extrapolated/sampled but divided by the
+  // SAMPLED interval instead of the RANGE, which inflated every rate.
+  let sampled_seconds = sampled_interval.to_double() / 1000.0
+  let range_seconds = range_ms.to_double() / 1000.0
+  let average_interval = sampled_seconds / (points.length() - 1).to_int64().to_double()
+  let threshold = average_interval * 11.0 / 10.0
+  let mut duration_to_start = (first.timestamp_ms - range_start).to_double() / 1000.0
+  if duration_to_start >= threshold {
+    duration_to_start = average_interval / 2.0
   }
-  if duration_to_end < threshold {
-    extrapolated += duration_to_end
-  } else {
-    extrapolated += average_interval / 2L
+  // Counters cannot be negative: never extrapolate before the counter's zero
+  // point (Prometheus extrapolatedRate zero-point adjustment).
+  if result_delta > 0.0 && first.value >= 0.0 {
+    let duration_to_zero = sampled_seconds * (first.value / result_delta)
+    if duration_to_zero < duration_to_start {
+      duration_to_start = duration_to_zero
+    }
   }
-  let factor = extrapolated.to_double() / sampled_interval.to_double()
-  let value = result_delta / (sampled_interval.to_double() / 1000.0) * factor
+  let mut duration_to_end = (eval_ms - last.timestamp_ms).to_double() / 1000.0
+  if duration_to_end >= threshold {
+    duration_to_end = average_interval / 2.0
+  }
+  let factor = (sampled_seconds + duration_to_start + duration_to_end) / sampled_seconds / range_seconds
+  let value = result_delta * factor
   result_series(series.key.labels, eval_ms, value)
 }
 
