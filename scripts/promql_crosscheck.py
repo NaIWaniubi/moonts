@@ -12,7 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(command: list[str]) -> str:
-    result = subprocess.run(command, check=True, text=True, capture_output=True)
+    try:
+        result = subprocess.run(command, check=True, text=True, capture_output=True)
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(
+            "command failed: " + " ".join(command)
+            + "\nstdout:\n" + (error.stdout or "")
+            + "\nstderr:\n" + (error.stderr or "")
+        )
     return result.stdout
 
 
