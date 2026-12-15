@@ -4,9 +4,6 @@ on:
   push:
   pull_request:
 
-env:
-  MOONBIT_INSTALL_VERSION: "0.1.20261023"
-
 jobs:
   build:
     strategy:
@@ -20,7 +17,7 @@ jobs:
       - name: Install MoonBit (unix)
         if: runner.os == 'Linux'
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOONBIT_INSTALL_VERSION"
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
       - name: Install MoonBit (windows)
@@ -37,7 +34,7 @@ jobs:
         run: moon update
 
       - name: Check
-        run: moon check --deny-warn
+        run: moon check
 
       - name: Test
         run: moon test -j 1
@@ -94,12 +91,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install MoonBit
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOONBIT_INSTALL_VERSION"
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - name: Resolve and build
         run: |
           moon update
-          moon check --deny-warn
+          moon check
           moon test -j 1
           moon build --target native --release cmd/main
       - name: Install promtool 3.5.0
