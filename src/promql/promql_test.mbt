@@ -66,10 +66,12 @@ test "sum by groups labels and sums values" {
   }
   let api = api.unwrap()
   // Per-series rate at eval 10000 with Prometheus extrapolatedRate:
-  //   dur_start=2s(<4.4 -> +2), dur_end=4s(<4.4 -> +4);
-  //   factor=(4+2+4)/4/10=0.25 (exact in binary);
-  //   a: (15-5)*0.25 = 2.5; b: (19-5)*0.25 = 3.5; sum by (job)="api" = 6.0.
-  assert_eq(api.chunks[0].samples[0].value, 6.0)
+  //   a: first=5, delta=10 -> zero-point 4*(5/10)=2s (not < dur_start 2s);
+  //      dur_start=2s(+2), dur_end=4s(+4); factor=(4+2+4)/4/10=0.25 -> 2.5
+  //   b: first=5, delta=14 -> zero-point 4*(5/14)=1.4286s (<2s -> dur_start);
+  //      factor=(4+1.4286+4)/4/10=0.23571 -> 14*0.23571=3.3
+  //   sum by (job)="api" = 2.5 + 3.3 = 5.8
+  assert_eq(api.chunks[0].samples[0].value, 5.8)
 }
 
 test "topk orders by value and keeps the largest" {
